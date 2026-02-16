@@ -1,6 +1,5 @@
 {
   "name": "touchestate/php-sdk",
-  "version": "1.0.0",
   "description": "Official PHP SDK for TouchEstate API - works with Laravel and standalone PHP",
   "keywords": [
     "innovayse",
