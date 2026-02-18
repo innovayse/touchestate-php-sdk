@@ -122,6 +122,10 @@ Add your credentials to `.env`:
 TOUCHESTATE_PUBLIC_KEY=pk_live_your_public_key_here
 TOUCHESTATE_SECRET_KEY=sk_live_your_secret_key_here
 TOUCHESTATE_BASE_URL=https://api.touchestate.am
+
+# Disable SSL verification only for local development on Windows
+# Never set to false in production
+TOUCHESTATE_VERIFY_SSL=true
 ```
 
 ### 3. Start Using
@@ -160,11 +164,12 @@ This creates `config/touchestate.php`:
 
 ```php
 return [
-    'public_key' => env('TOUCHESTATE_PUBLIC_KEY'),
-    'secret_key' => env('TOUCHESTATE_SECRET_KEY'),
-    'base_url' => env('TOUCHESTATE_BASE_URL', 'https://api.touchestate.am'),
-    'timeout' => env('TOUCHESTATE_TIMEOUT', 30),
+    'public_key'      => env('TOUCHESTATE_PUBLIC_KEY'),
+    'secret_key'      => env('TOUCHESTATE_SECRET_KEY'),
+    'base_url'        => env('TOUCHESTATE_BASE_URL', 'https://api.touchestate.am'),
+    'timeout'         => env('TOUCHESTATE_TIMEOUT', 30),
     'connect_timeout' => env('TOUCHESTATE_CONNECT_TIMEOUT', 10),
+    'verify_ssl'      => env('TOUCHESTATE_VERIFY_SSL', true),
 ];
 ```
 

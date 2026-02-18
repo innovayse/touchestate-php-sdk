@@ -37,4 +37,16 @@ return [
 
     'timeout' => env('TOUCHESTATE_TIMEOUT', 30),
     'connect_timeout' => env('TOUCHESTATE_CONNECT_TIMEOUT', 10),
+
+    /*
+    |--------------------------------------------------------------------------
+    | SSL Verification
+    |--------------------------------------------------------------------------
+    |
+    | Disable SSL certificate verification for local development on Windows.
+    | Never set to false in production.
+    |
+    */
+
+    'verify_ssl' => env('TOUCHESTATE_VERIFY_SSL', true),
 ];

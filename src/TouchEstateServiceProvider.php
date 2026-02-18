@@ -54,12 +54,19 @@ class TouchEstateServiceProvider extends ServiceProvider
             $config = $app['config']['touchestate'];
 
             return new TouchEstateClient([
-                'public_key' => $config['public_key'],
-                'secret_key' => $config['secret_key'],
-                'base_url' => $config['base_url'],
-                'timeout' => $config['timeout'] ?? 30,
+                'public_key'      => $config['public_key'],
+                'secret_key'      => $config['secret_key'],
+                'base_url'        => $config['base_url'],
+                'timeout'         => $config['timeout'] ?? 30,
                 'connect_timeout' => $config['connect_timeout'] ?? 10,
-                'logger' => $app['log'], // Inject Laravel logger
+                'logger'          => $app['log'],
+                // Pass custom Guzzle client with SSL verification setting
+                // Set TOUCHESTATE_VERIFY_SSL=false in .env on Windows local dev
+                'http_client'     => new \TouchEstate\Sdk\HttpClient\GuzzleClient([
+                    'verify'          => $config['verify_ssl'] ?? true,
+                    'timeout'         => $config['timeout'] ?? 30,
+                    'connect_timeout' => $config['connect_timeout'] ?? 10,
+                ]),
             ]);
         });
 
