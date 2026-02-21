@@ -5,21 +5,21 @@ declare(strict_types=1);
 namespace TouchEstate\Sdk\Tests\Unit;
 
 use TouchEstate\Sdk\ApiRequestor;
-use TouchEstate\Sdk\Service\OrganizationsService;
+use TouchEstate\Sdk\Service\WorkspaceService;
 use TouchEstate\Sdk\Tests\TestCase;
 
-class OrganizationsServiceTest extends TestCase
+class WorkspaceServiceTest extends TestCase
 {
-    private OrganizationsService $service;
+    private WorkspaceService $service;
     private ApiRequestor $requestor;
 
     protected function setUp(): void
     {
         $this->requestor = $this->createMock(ApiRequestor::class);
-        $this->service = new OrganizationsService($this->requestor);
+        $this->service = new WorkspaceService($this->requestor);
     }
 
-    public function test_retrieve_sends_get_request_for_organization_info(): void
+    public function test_retrieve_sends_get_request_for_workspace_info(): void
     {
         $expectedResponse = [
             'id' => 'abc-123-def-456',
@@ -36,7 +36,7 @@ class OrganizationsServiceTest extends TestCase
         $this->requestor
             ->expects($this->once())
             ->method('request')
-            ->with('GET', '/api/external/organization', [])
+            ->with('GET', '/api/external/workspace', [])
             ->willReturn($expectedResponse);
 
         $result = $this->service->retrieve();
@@ -61,7 +61,7 @@ class OrganizationsServiceTest extends TestCase
         $this->requestor
             ->expects($this->once())
             ->method('request')
-            ->with('GET', '/api/external/organization', [])
+            ->with('GET', '/api/external/workspace', [])
             ->willReturn($expectedResponse);
 
         $result = $this->service->info();
@@ -69,11 +69,11 @@ class OrganizationsServiceTest extends TestCase
         $this->assertSame($expectedResponse, $result);
     }
 
-    public function test_retrieve_handles_minimal_organization_data(): void
+    public function test_retrieve_handles_minimal_workspace_data(): void
     {
         $expectedResponse = [
-            'id' => 'minimal-org-id',
-            'name' => 'Minimal Org',
+            'id' => 'minimal-workspace-id',
+            'name' => 'Minimal Workspace',
             'slug' => null,
             'logoUrl' => null,
             'description' => null,
@@ -86,7 +86,7 @@ class OrganizationsServiceTest extends TestCase
         $this->requestor
             ->expects($this->once())
             ->method('request')
-            ->with('GET', '/api/external/organization', [])
+            ->with('GET', '/api/external/workspace', [])
             ->willReturn($expectedResponse);
 
         $result = $this->service->retrieve();
@@ -97,10 +97,10 @@ class OrganizationsServiceTest extends TestCase
         $this->assertNull($result['defaultCommissionPercent']);
     }
 
-    public function test_retrieve_handles_complete_organization_data(): void
+    public function test_retrieve_handles_complete_workspace_data(): void
     {
         $expectedResponse = [
-            'id' => 'complete-org-id',
+            'id' => 'complete-workspace-id',
             'name' => 'Complete Real Estate Agency',
             'slug' => 'complete-agency',
             'logoUrl' => 'https://cdn.touchestate.am/logos/complete.png',
@@ -114,7 +114,7 @@ class OrganizationsServiceTest extends TestCase
         $this->requestor
             ->expects($this->once())
             ->method('request')
-            ->with('GET', '/api/external/organization', [])
+            ->with('GET', '/api/external/workspace', [])
             ->willReturn($expectedResponse);
 
         $result = $this->service->retrieve();

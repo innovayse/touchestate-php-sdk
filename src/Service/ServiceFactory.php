@@ -60,13 +60,13 @@ class ServiceFactory
     }
 
     /**
-     * Get Organizations service
+     * Get Workspace service
      *
-     * @return OrganizationsService Service for managing organization information
+     * @return WorkspaceService Service for managing workspace information
      */
-    public function organizations(): OrganizationsService
+    public function workspace(): WorkspaceService
     {
-        return $this->getServiceInstance(OrganizationsService::class);
+        return $this->getServiceInstance(WorkspaceService::class);
     }
 
     /**

@@ -61,12 +61,12 @@ try {
     $testContactId = null;
 
     // ==========================================
-    // Test 1: Organization Info
+    // Test 1: Workspace Info
     // ==========================================
-    section("TEST 1: Organization Information");
+    section("TEST 1: Workspace Information");
     try {
-        $org = $client->organizations()->retrieve();
-        success("Organization retrieved");
+        $org = $client->workspace()->retrieve();
+        success("Workspace retrieved");
         echo "   • Name: {$org['name']}\n";
         echo "   • Slug: {$org['slug']}\n";
         echo "   • Timezone: {$org['timezone']}\n";
@@ -74,7 +74,7 @@ try {
         echo "   • Created: {$org['createdAt']}\n";
         $passedTests++;
     } catch (Exception $e) {
-        error("Organization test failed: {$e->getMessage()}");
+        error("Workspace test failed: {$e->getMessage()}");
     }
     $totalTests++;
 

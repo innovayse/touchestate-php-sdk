@@ -26,7 +26,7 @@ class ContactsService extends AbstractService
     /**
      * List contacts with pagination
      *
-     * Returns a paginated list of contacts visible to your organization.
+     * Returns a paginated list of contacts visible to your workspace.
      *
      * Query parameters:
      * - page: Page number (default: 1)

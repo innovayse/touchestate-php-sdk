@@ -311,17 +311,17 @@ $contacts = $client->contacts()->list([
 $contact = $client->contacts()->retrieve('contact-id');
 ```
 
-### Organizations Service
+### Workspace Service
 
-#### Get Organization Information
+#### Get Workspace Information
 
-Get information about your organization (determined from your API key):
+Get information about your workspace (determined from your API key):
 
 ```php
-$organization = $client->organizations()->retrieve();
+$workspace = $client->workspace()->retrieve();
 
 // Or use the alias method
-$organization = $client->organizations()->info();
+$workspace = $client->workspace()->info();
 ```
 
 **Response:**
@@ -340,10 +340,10 @@ $organization = $client->organizations()->info();
 ```
 
 **Use Cases:**
-- Display organization branding in external applications
-- Sync organization settings and configuration
-- Validate organization status and permissions
-- Show organization details in CRM integrations
+- Display workspace branding in external applications
+- Sync workspace settings and configuration
+- Validate workspace status and permissions
+- Show workspace details in CRM integrations
 
 ## Error Handling
 

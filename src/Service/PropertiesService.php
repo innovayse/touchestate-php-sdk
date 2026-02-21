@@ -26,7 +26,7 @@ class PropertiesService extends AbstractService
     /**
      * List properties with pagination
      *
-     * Returns a paginated list of properties visible to your organization.
+     * Returns a paginated list of properties visible to your workspace.
      *
      * Query parameters:
      * - page: Page number (default: 1)
@@ -77,9 +77,9 @@ class PropertiesService extends AbstractService
     /**
      * Get platform statistics
      *
-     * Returns aggregate statistics for your organization including:
+     * Returns aggregate statistics for your workspace including:
      * - Total properties listed
-     * - Organization metrics
+     * - Workspace metrics
      * - Performance indicators
      *
      * Response structure:

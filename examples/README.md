@@ -43,7 +43,7 @@ Complete reviews controller showing:
 
 #### 3. `php/standalone.php`
 **Comprehensive API Test Suite** - Tests all available endpoints:
-- ✅ Organization information retrieval
+- ✅ Workspace information retrieval
 - ✅ Properties list with pagination
 - ✅ Single property by slug
 - ✅ Contacts list with pagination
@@ -151,10 +151,10 @@ nano .env  # Add your API keys
 ℹ API URL: http://localhost:5100
 
 ═══════════════════════════════════════════════════════════════
-  TEST 1: Organization Information
+  TEST 1: Workspace Information
 ═══════════════════════════════════════════════════════════════
 
-✓ Organization retrieved
+✓ Workspace retrieved
    • Name: TouchEstate
    • Slug: touchestate
    • Timezone: Asia/Yerevan
@@ -245,10 +245,10 @@ $client->reviews()->statistics('property-id-here');
 $client->reviews()->list('property-slug-here', ['page' => 1, 'pageSize' => 10]);
 ```
 
-### Organizations
+### Workspace
 ```php
-// Get current organization information
-$client->organizations()->retrieve();
+// Get current workspace information
+$client->workspace()->retrieve();
 ```
 
 ## Testing
@@ -257,7 +257,7 @@ The `php/standalone.php` file serves as a comprehensive test suite for the SDK. 
 
 ### What Gets Tested
 
-1. **Organization Information** - Validates organization retrieval
+1. **Workspace Information** - Validates workspace retrieval
    - Name, slug, timezone, active status
    - Confirms authentication is working
 
@@ -281,7 +281,7 @@ The `php/standalone.php` file serves as a comprehensive test suite for the SDK. 
    - Total count, average rating
    - Verified purchases, recommendation percentage
 
-7. **Platform Statistics** - Tests organization-wide metrics
+7. **Platform Statistics** - Tests workspace-wide metrics
    - Properties listed, happy clients
    - Cities covered, satisfaction rate
 

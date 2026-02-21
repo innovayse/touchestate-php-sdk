@@ -6,10 +6,10 @@ namespace TouchEstate\Sdk\Tests\Unit;
 
 use TouchEstate\Sdk\ApiRequestor;
 use TouchEstate\Sdk\Service\ContactsService;
-use TouchEstate\Sdk\Service\OrganizationsService;
 use TouchEstate\Sdk\Service\PropertiesService;
 use TouchEstate\Sdk\Service\ReviewsService;
 use TouchEstate\Sdk\Service\ServiceFactory;
+use TouchEstate\Sdk\Service\WorkspaceService;
 use TouchEstate\Sdk\Tests\TestCase;
 
 class ServiceFactoryTest extends TestCase
@@ -43,11 +43,11 @@ class ServiceFactoryTest extends TestCase
         $this->assertInstanceOf(ReviewsService::class, $service);
     }
 
-    public function test_organizations_returns_organizations_service(): void
+    public function test_workspace_returns_workspace_service(): void
     {
-        $service = $this->factory->organizations();
+        $service = $this->factory->workspace();
 
-        $this->assertInstanceOf(OrganizationsService::class, $service);
+        $this->assertInstanceOf(WorkspaceService::class, $service);
     }
 
     public function test_services_are_cached(): void

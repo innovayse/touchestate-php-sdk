@@ -9,7 +9,7 @@ use Psr\Log\NullLogger;
 use TouchEstate\Sdk\HttpClient\ClientInterface;
 use TouchEstate\Sdk\HttpClient\GuzzleClient;
 use TouchEstate\Sdk\Service\ContactsService;
-use TouchEstate\Sdk\Service\OrganizationsService;
+use TouchEstate\Sdk\Service\WorkspaceService;
 use TouchEstate\Sdk\Service\PropertiesService;
 use TouchEstate\Sdk\Service\ReviewsService;
 use TouchEstate\Sdk\Service\ServiceFactory;
@@ -38,7 +38,7 @@ use TouchEstate\Sdk\Signer\SignerInterface;
  * @property-read PropertiesService $properties Properties service (magic accessor)
  * @property-read ContactsService $contacts Contacts service (magic accessor)
  * @property-read ReviewsService $reviews Reviews service (magic accessor)
- * @property-read OrganizationsService $organizations Organizations service (magic accessor)
+ * @property-read WorkspaceService $workspace Workspace service (magic accessor)
  */
 class TouchEstateClient
 {
@@ -125,7 +125,7 @@ class TouchEstateClient
      * Allows accessing services via property syntax: $client->properties
      *
      * @param string $name Service name
-     * @return PropertiesService|ContactsService|ReviewsService|OrganizationsService Service instance
+     * @return PropertiesService|ContactsService|ReviewsService|WorkspaceService Service instance
      * @throws \InvalidArgumentException If service does not exist
      */
     public function __get(string $name)
@@ -168,12 +168,12 @@ class TouchEstateClient
     }
 
     /**
-     * Get Organizations service
+     * Get Workspace service
      *
-     * @return OrganizationsService Service for managing organization information
+     * @return WorkspaceService Service for managing workspace information
      */
-    public function organizations(): OrganizationsService
+    public function workspace(): WorkspaceService
     {
-        return $this->serviceFactory->organizations();
+        return $this->serviceFactory->workspace();
     }
 }

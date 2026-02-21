@@ -7,7 +7,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Your TouchEstate access key credentials. You can generate these from
-    | your organization settings in the TouchEstate dashboard.
+    | your workspace settings in the TouchEstate dashboard.
     |
     */
 

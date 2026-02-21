@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace TouchEstate\Sdk\Tests\Unit;
 
 use TouchEstate\Sdk\Service\ContactsService;
-use TouchEstate\Sdk\Service\OrganizationsService;
 use TouchEstate\Sdk\Service\PropertiesService;
 use TouchEstate\Sdk\Service\ReviewsService;
+use TouchEstate\Sdk\Service\WorkspaceService;
 use TouchEstate\Sdk\Tests\TestCase;
 use TouchEstate\Sdk\TouchEstateClient;
 
@@ -100,16 +100,16 @@ class TouchEstateClientTest extends TestCase
         $this->assertInstanceOf(ReviewsService::class, $service);
     }
 
-    public function test_organizations_returns_organizations_service(): void
+    public function test_workspace_returns_workspace_service(): void
     {
         $client = new TouchEstateClient([
             'public_key' => 'pk_test_123',
             'secret_key' => 'sk_test_secret',
         ]);
 
-        $service = $client->organizations();
+        $service = $client->workspace();
 
-        $this->assertInstanceOf(OrganizationsService::class, $service);
+        $this->assertInstanceOf(WorkspaceService::class, $service);
     }
 
     public function test_magic_getter_returns_properties_service(): void
@@ -148,16 +148,16 @@ class TouchEstateClientTest extends TestCase
         $this->assertInstanceOf(ReviewsService::class, $service);
     }
 
-    public function test_magic_getter_returns_organizations_service(): void
+    public function test_magic_getter_returns_workspace_service(): void
     {
         $client = new TouchEstateClient([
             'public_key' => 'pk_test_123',
             'secret_key' => 'sk_test_secret',
         ]);
 
-        $service = $client->organizations;
+        $service = $client->workspace;
 
-        $this->assertInstanceOf(OrganizationsService::class, $service);
+        $this->assertInstanceOf(WorkspaceService::class, $service);
     }
 
     public function test_magic_getter_throws_for_unknown_service(): void

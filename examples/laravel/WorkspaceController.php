@@ -12,34 +12,34 @@ use TouchEstate\Sdk\Exception\InvalidRequestException;
 use TouchEstate\Sdk\Exception\ServerException;
 
 /**
- * Organization Controller Example
+ * Workspace Controller Example
  *
- * Shows how to use TouchEstate SDK for organization info in Laravel
+ * Shows how to use TouchEstate SDK for workspace info in Laravel
  */
-class OrganizationController extends Controller
+class WorkspaceController extends Controller
 {
     /**
-     * Display organization information
+     * Display workspace information
      *
      * @return \Illuminate\View\View
      */
     public function index()
     {
         try {
-            // Cache organization info for 1 hour (it rarely changes)
-            $organization = Cache::remember('touchestate_org_info', 3600, function () {
-                return TouchEstate::organizations()->retrieve();
+            // Cache workspace info for 1 hour (it rarely changes)
+            $workspace = Cache::remember('touchestate_workspace_info', 3600, function () {
+                return TouchEstate::workspace()->retrieve();
             });
 
-            return view('organization.index', compact('organization'));
+            return view('workspace.index', compact('workspace'));
 
         } catch (AuthenticationException $e) {
             Log::error('TouchEstate auth failed', ['error' => $e->getMessage()]);
             return back()->with('error', 'Service unavailable');
 
         } catch (InvalidRequestException $e) {
-            Log::error('Organization not found', ['error' => $e->getMessage()]);
-            return back()->with('error', 'Organization information unavailable');
+            Log::error('Workspace not found', ['error' => $e->getMessage()]);
+            return back()->with('error', 'Workspace information unavailable');
 
         } catch (ServerException $e) {
             Log::error('TouchEstate server error', ['error' => $e->getMessage()]);
@@ -47,7 +47,7 @@ class OrganizationController extends Controller
 
         } catch (\Exception $e) {
             Log::error('TouchEstate error', ['error' => $e->getMessage()]);
-            return back()->with('error', 'Failed to fetch organization information');
+            return back()->with('error', 'Failed to fetch workspace information');
         }
     }
 
@@ -59,25 +59,25 @@ class OrganizationController extends Controller
     public function __construct(private TouchEstateClient $client) {}
 
     /**
-     * Get organization info as JSON (API endpoint)
+     * Get workspace info as JSON (API endpoint)
      *
      * @return \Illuminate\Http\JsonResponse
      */
     public function api()
     {
         try {
-            // Cache organization info for 1 hour
-            $organization = Cache::remember('touchestate_org_info', 3600, function () {
-                return $this->client->organizations()->retrieve();
+            // Cache workspace info for 1 hour
+            $workspace = Cache::remember('touchestate_workspace_info', 3600, function () {
+                return $this->client->workspace()->retrieve();
             });
 
-            return response()->json($organization);
+            return response()->json($workspace);
 
         } catch (AuthenticationException $e) {
             return response()->json(['error' => 'Authentication failed'], 401);
 
         } catch (InvalidRequestException $e) {
-            return response()->json(['error' => 'Organization not found'], 404);
+            return response()->json(['error' => 'Workspace not found'], 404);
 
         } catch (ServerException $e) {
             return response()->json(['error' => 'Service unavailable'], 503);
@@ -88,7 +88,7 @@ class OrganizationController extends Controller
     }
 
     /**
-     * Display organization branding (logo, name)
+     * Display workspace branding (logo, name)
      * Useful for headers/footers
      *
      * @return \Illuminate\View\View
@@ -97,13 +97,13 @@ class OrganizationController extends Controller
     {
         try {
             // Cache branding for 24 hours (it very rarely changes)
-            $branding = Cache::remember('touchestate_org_branding', 86400, function () {
-                $org = TouchEstate::organizations()->info();
+            $branding = Cache::remember('touchestate_workspace_branding', 86400, function () {
+                $ws = TouchEstate::workspace()->info();
 
                 return [
-                    'name' => $org['name'],
-                    'logoUrl' => $org['logoUrl'] ?? null,
-                    'slug' => $org['slug'] ?? null,
+                    'name' => $ws['name'],
+                    'logoUrl' => $ws['logoUrl'] ?? null,
+                    'slug' => $ws['slug'] ?? null,
                 ];
             });
 
@@ -124,7 +124,7 @@ class OrganizationController extends Controller
     }
 
     /**
-     * Refresh cached organization information
+     * Refresh cached workspace information
      *
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -132,74 +132,74 @@ class OrganizationController extends Controller
     {
         try {
             // Clear cache
-            Cache::forget('touchestate_org_info');
-            Cache::forget('touchestate_org_branding');
+            Cache::forget('touchestate_workspace_info');
+            Cache::forget('touchestate_workspace_branding');
 
             // Fetch fresh data
-            $organization = TouchEstate::organizations()->retrieve();
+            $workspace = TouchEstate::workspace()->retrieve();
 
             // Re-cache
-            Cache::put('touchestate_org_info', $organization, 3600);
+            Cache::put('touchestate_workspace_info', $workspace, 3600);
 
             return redirect()
-                ->route('organization.index')
-                ->with('success', 'Organization information refreshed successfully');
+                ->route('workspace.index')
+                ->with('success', 'Workspace information refreshed successfully');
 
         } catch (\Exception $e) {
-            Log::error('Failed to refresh org info', ['error' => $e->getMessage()]);
-            return back()->with('error', 'Failed to refresh organization information');
+            Log::error('Failed to refresh workspace info', ['error' => $e->getMessage()]);
+            return back()->with('error', 'Failed to refresh workspace information');
         }
     }
 
     /**
-     * Display organization settings
+     * Display workspace settings
      *
      * @return \Illuminate\View\View
      */
     public function settings()
     {
         try {
-            $organization = Cache::remember('touchestate_org_info', 3600, function () {
-                return TouchEstate::organizations()->retrieve();
+            $workspace = Cache::remember('touchestate_workspace_info', 3600, function () {
+                return TouchEstate::workspace()->retrieve();
             });
 
             // Extract settings
             $settings = [
-                'timezone' => $organization['timezone'],
-                'defaultCommissionPercent' => $organization['defaultCommissionPercent'] ?? null,
-                'isActive' => $organization['isActive'],
+                'timezone' => $workspace['timezone'],
+                'defaultCommissionPercent' => $workspace['defaultCommissionPercent'] ?? null,
+                'isActive' => $workspace['isActive'],
             ];
 
-            return view('organization.settings', compact('organization', 'settings'));
+            return view('workspace.settings', compact('workspace', 'settings'));
 
         } catch (\Exception $e) {
             Log::error('Failed to fetch settings', ['error' => $e->getMessage()]);
-            return back()->with('error', 'Failed to fetch organization settings');
+            return back()->with('error', 'Failed to fetch workspace settings');
         }
     }
 
     /**
-     * Middleware: Ensure organization is active
-     * Use this in routes that require active organization
+     * Middleware: Ensure workspace is active
+     * Use this in routes that require active workspace
      */
     public function ensureActive(Request $request, \Closure $next)
     {
         try {
-            $organization = Cache::remember('touchestate_org_info', 3600, function () {
-                return TouchEstate::organizations()->retrieve();
+            $workspace = Cache::remember('touchestate_workspace_info', 3600, function () {
+                return TouchEstate::workspace()->retrieve();
             });
 
-            if (!$organization['isActive']) {
-                abort(403, 'Organization is not active');
+            if (!$workspace['isActive']) {
+                abort(403, 'Workspace is not active');
             }
 
-            // Store org info in request for later use
-            $request->attributes->set('organization', $organization);
+            // Store workspace info in request for later use
+            $request->attributes->set('workspace', $workspace);
 
             return $next($request);
 
         } catch (\Exception $e) {
-            Log::error('Organization check failed', ['error' => $e->getMessage()]);
+            Log::error('Workspace check failed', ['error' => $e->getMessage()]);
             abort(503, 'Service unavailable');
         }
     }
