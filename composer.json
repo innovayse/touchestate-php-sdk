@@ -1,5 +1,5 @@
 {
-  "name": "touchestate/php-sdk",
+  "name": "touchestate-sdk/php-sdk",
   "description": "Official PHP SDK for TouchEstate API - works with Laravel and standalone PHP",
   "keywords": [
     "innovayse",
@@ -36,8 +36,8 @@
   ],
   "homepage": "https://touchestate.am",
   "support": {
-    "issues": "https://github.com/innovayse/touchestate-php-sdk/issues",
-    "source": "https://github.com/innovayse/touchestate-php-sdk",
+    "issues": "https://github.com/innovayse-admin/touchestate-php-sdk/issues",
+    "source": "https://github.com/innovayse-admin/touchestate-php-sdk",
     "docs": "https://docs.touchestate.am"
   },
   "require": {
